@@ -1,42 +1,19 @@
-# Binary Digital Clock — computational and historical model
+# Reading the Binary Digital Clock
 
-| Field | Value |
-| --- | --- |
-| Stable provider ID | `binary` |
-| Resource kind | `clock` |
-| Canonical compiled name | `Binary Digital Clock.so` |
-| Intended installation | `/System/Resources/Clocks/Binary Digital Clock.so` |
+The hour has five binary digits (weights 16, 8, 4, 2, 1). Minutes and seconds have six digits (weights 32, 16, 8, 4, 2, 1). Read each field as the sum of the weights whose digit is 1. Leading zeros remain visible.
 
-## Maintained model
+13:45:09 is 01101:101101:001001. The hour is 8+4+1, the minutes are 32+8+4+1 and the seconds are 8+1. Midnight is 00000:000000:000000.
 
-Mathematical binary representation of the local civil-day time partition.
+## Calculation
 
-## Historical scope / fidelity limitation
+The clock obtains the local day phase in microseconds, floors to ordinary seconds and extracts hours, minutes and seconds by integer division and remainder. Each complete field is encoded independently in binary. The optional seconds field and vertical presentation are supported. The next visible update is the next ordinary second or minute boundary, rounded up to milliseconds.
 
-**Implemented interpretation:** Binary time display.
+## Limits
 
-**Fidelity boundary:** Modern numeric representation, not a historical timekeeping practice.
+Requires the caller's civil offset. It does not require geographic coordinates or change stored timestamps. Valid hour values stop at 23 and minute/second values at 59, even though the bit fields could represent larger values.
 
-This is an account of the implemented model, not a claim that a particular mathematical projection was observed or officially used in every historical period. Where the source model uses approximations, retrospective continuation or external ICU/CLDR authorities, that distinction must remain explicit.
+## Background
 
-## Observable behaviour
+Binary notation is a modern alternative presentation of conventional time, not an ancient civil timekeeping system. This is whole-field binary, not binary-coded decimal digits.
 
-The clock owns both its notation and next-visible-tick scheduling. It does not require user-supplied geographic coordinates for its stated model. Elapsed-duration calculations in Common do not provide a fallback absolute clock-face implementation.
-
-## Unsupported inputs and reproducibility
-
-Missing providers are unavailable; consumers must not substitute a different provider with a similar name. Malformed or out-of-range inputs must return an explicit failure without modifying outputs. Module metadata must convey its true ID and kind, independent of filename ordering.
-
-## Provenance
-
-The model and boundary above are documented from the current resource build map, Calendar model matrix and Common historical-fidelity audit. Independent qualification and unresolved limitations are now recorded in [the forensic audit](FORENSIC-AUDIT.md).
-
-- [Libraries/Common temporal sources](https://github.com/Infiltrator-Projects/Libraries/tree/main/resources/temporal)
-- [Current canonical build catalogue](https://github.com/Infiltrator-Projects/Libraries/blob/main/resources/temporal/Makefile)
-- [Calendar chronology and clock models](https://github.com/Infiltrator-Projects/Calendar/blob/main/docs/MODELS.md)
-- [Historical fidelity audit](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_HISTORICAL_FIDELITY.md)
-- [Temporal discovery and executable provider ABI](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_PROVIDERS.md)
-
-## Source provenance
-
-The original Common 1.19.78 extraction is historical evidence. Current builds use the authoritative pinned Common submodule. See [source record](../SOURCE.md) and [recorded results](../VALIDATION-RESULTS.json). The operational model, worked examples and limitations are maintained in [GUIDE.json](GUIDE.json).
+The model is implemented in [clock.hpp](../src/clock.hpp) and checked separately in [reference.hpp](../tests/reference.hpp).
