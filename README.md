@@ -1,26 +1,27 @@
 # Binary Digital Clock
 
-This clock displays ordinary local civil hours, minutes and seconds in base two. It changes the notation, not the length of the day or the units of time.
+Binary clock designs differ in the quantity encoded. A display can hold decimal digits in separate binary columns or encode complete numbers of hours, minutes and seconds. Here each field is an unsigned integer displayed most significant bit first.
 
-13:45:09 is 01101:101101:001001. The hour is 8+4+1, the minutes are 32+8+4+1 and the seconds are 8+1. Midnight is 00000:000000:000000.
+The InfiltratorOS clock resource `binary` implements the [Binary Digital Clock reference](docs/reference/README.md). The reference covers the selected historical convention, calculations, numerical limits, worked examples, vocabulary, public interface and sources.
 
-## Version 1.0.15
+- [Offline reconstruction and independent testing](docs/reference/REBUILD.md)
+- [Feature and evidence register](docs/reference/COVERAGE.md)
+- [Illustrated reading guide](docs/GUIDE.pdf)
+- [Source history](SOURCE.md)
 
-The review reproduced no clock-specific defect in the previous build. The rewrite retains the documented display rules and checks refresh boundaries, failed calls and short output buffers.
+## Build and verify
 
-This freestanding C++20 module implements the existing version 1 clock interface. It has no dynamic imports, startup constructors or runtime library dependencies. The pinned Common checkout supplies the public interface, test loader and packaging helpers. Neither build requires ICU.
-
-## Build and test
-
-Use a Linux checkout with Git, GNU Make, GCC and G++ with C++20 support, binutils, Bash and dpkg.
+Use a native GNU/Linux C++20 toolchain with Make, Bash and binutils. The public declarations are included. No Common source checkout or third-party development library is required for a normal build or test.
 
 ```sh
-git submodule update --init --recursive
-make -j4 check
-make -j4 audit-authorities
-make -j4 sanitise
+make -j2
+make check
+make audit-authorities
+make sanitise
 ```
 
-Use `make deb` for portable amd64 and `make native-deb` for a trained native package. The release workflow tests rewrite branches. Publication runs only on main.
+The portable resource is `build/Binary Digital Clock.so`. Use `make deb` in a clean Git checkout for the portable Debian package or `make native-deb` for profile-guided compilation. The existing release workflow retains its source and Common revision identities.
 
-[Illustrated guide](docs/GUIDE.pdf) · [Clock model](docs/MODEL.md) · [Benchmarks](docs/COMPARISON.md) · [Verification](docs/VALIDATION.md) · [Packaging](docs/PACKAGING.md) · [Source history](SOURCE.md)
+## Model boundary
+
+This is a wall reading for the supplied offset. The calling system resolves the zone at the instant and handles forward gaps and repeated hours. Two instants can have the same face during a rollback. A time string alone cannot identify the original instant.
