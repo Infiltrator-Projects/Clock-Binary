@@ -2,11 +2,8 @@
 
 Binary clock designs differ in the quantity encoded. A display can hold decimal digits in separate binary columns or encode complete numbers of hours, minutes and seconds. Here each field is an unsigned integer displayed most significant bit first.
 
-The InfiltratorOS clock resource `binary` implements the [Binary Digital Clock reference](docs/reference/README.md). The reference covers the selected historical convention, calculations, numerical limits, worked examples, vocabulary, public interface and sources.
+The InfiltratorOS clock resource `binary` implements the rules in the [Binary Digital Clock manual](docs/GUIDE.pdf). The PDF includes the historical convention, calculations, numerical limits, worked examples, vocabulary, public interface, reconstruction procedure, tests and sources.
 
-- [Offline reconstruction and independent testing](docs/reference/REBUILD.md)
-- [Feature and evidence register](docs/reference/COVERAGE.md)
-- [Illustrated reading guide](docs/GUIDE.pdf)
 - [Source history](SOURCE.md)
 
 ## Build and verify

@@ -1,6 +1,6 @@
 # Binary Digital Clock · model
 
-[Complete reference](reference/README.md) · [Rebuild and test](reference/REBUILD.md) · [Coverage register](reference/COVERAGE.md)
+[Reference manual, reconstruction and verification (PDF)](GUIDE.pdf)
 
 Binary clock designs differ in the quantity encoded. A display can hold decimal digits in separate binary columns or encode complete numbers of hours, minutes and seconds. Here each field is an unsigned integer displayed most significant bit first.
 
